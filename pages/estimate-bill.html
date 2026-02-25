@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Kailash Jewellers – Estimate</title>
+
+<style>
+@page{size:A4;margin:10mm;}
+body{
+ font-family:Arial,sans-serif;
+ font-size:12px;
+ color:#000;
+}
+
+/* ACTION BAR */
+.action-bar{
+ position:fixed;
+ inset-block-start:10px;
+ inset-inline-end:10px;
+ display:flex;
+ gap:12px;
+ z-index:9999;
+}
+.action-bar button{
+ padding:12px 22px;
+ font-size:14px;
+ font-weight:bold;
+ border-radius:8px;
+ border:2px solid #c9a24d;
+ background:#b7913f;
+ cursor:pointer;
+}
+@media print{.action-bar,.suggest{display:none!important;}}
+
+/* BILL */
+.bill{
+ inline-size:190mm;
+ block-size:277mm;
+ border:3px solid #c9a24d;
+ padding:6mm;
+ box-sizing:border-box;
+ position:relative;
+}
+
+/* TABLE */
+table{inline-size:100%;border-collapse:collapse;}
+td,th{
+ border:1px solid #000;
+ padding:6px;
+ block-size:22px;
+}
+.no-border td,.no-border{border:none;}
+
+.center{text-align:center;}
+.right{text-align:end;}
+.bold{font-weight:bold;}
+
+/* INPUT */
+table input{
+ border:none;
+ outline:none;
+ inline-size:100%;
+ background:transparent;
+ font-size:12px;
+}
+.line{
+ border:none;
+ border-block-end:1px solid #000;
+ outline:none;
+ background:transparent;
+}
+
+/* LOGO */
+.logo{text-align:center;margin-block-start:30px;}
+.logo img{block-size:65px;}
+
+/* HEADER */
+.shop-name{
+ font-size:22px;
+ font-weight:900;
+ letter-spacing:2px;
+}
+.address-box{
+ border:1px solid #000;
+ padding:4px;
+ margin-block-start:4px;
+ margin-block-end:30px;
+}
+
+/* AUTOCOMPLETE */
+.autocomplete{position:relative;}
+.suggest{
+ position:absolute;
+ inset-block-start:100%;
+ inset-inline-start:0;
+ inset-inline-end:0;
+ background:#fff;
+ border:1px solid #000;
+ max-block-size:140px;
+ overflow-y:auto;
+ z-index:1000;
+}
+.suggest div{
+ padding:4px 6px;
+ cursor:pointer;
+}
+.suggest div:hover{background:#e9e9e9;}
+
+/* SMALL TEXT */
+.small-text,
+.small-text input{
+ font-size:11px;
+}
+</style>
+<link rel="stylesheet" href="../css/both.css">
+
+</head>
+
+<body>
+
+<div class="action-bar">
+ <button onclick="saveImage()">Save Image</button>
+ <button onclick="resetBill()">Reset</button>
+ <button onclick="window.print()">Print</button>
+ <a href="./dashboard.html"><button>Back</button></a>
+</div>
+
+<div class="bill">
+
+<!-- PHONE -->
+<table class="no-border">
+<tr>
+<td></td>
+<td class="right bold">Mo. - 9039491093 / 7000676167</td>
+</tr>
+</table>
+
+<div class="center bold" style="text-decoration:underline;font-size:15px;">
+ESTIMATE BILL
+</div>
+
+<div class="logo">
+ <img src="./2.png">
+</div>
+
+<div class="center shop-name">KAILASH JEWELLERS</div>
+
+<div class="center address-box">
+ Infront of Block Complex Sitapur, Bajar Road
+</div>
+
+<!-- CUSTOMER -->
+<table class="no-border">
+<tr>
+<td style="inline-size: 60%;">M/s &nbsp; <input id="msName" class="line" style="inline-size:80%;"></td>
+<td  style="inline-size: 40%;">
+Dated&nbsp;&nbsp;&nbsp;&nbsp; <input id="billDateText" class="line" style="inline-size:200px;">
+<input type="date" id="billDatePicker" style="display:none;">
+</td>
+</tr>
+<tr style="inline-size: 100%;">
+<td class="autocomplete" style="inline-size: 60%;">
+  Add.
+  <input id="address" class="line" style="inline-size:80%;">
+  <div class="suggest" hidden></div>
+</td>
+
+
+<td style="inline-size: 40%;">Mo. No. <input class="line" style="inline-size:80%;"></td>
+</tr>
+</table>
+
+<!-- ITEMS -->
+<table style="margin-block-start:10px;">
+<thead>
+<tr class="center bold">
+<th width="5%">No.</th>
+<th width="38%">Description of Goods</th>
+<th width="13%">Weight</th>
+<th width="13%">Rate</th>
+<th width="13%">Making</th>
+<th width="30%">Amount</th>
+</tr>
+</thead>
+<tbody id="items"></tbody>
+</table>
+
+<!-- TOTALS (LEFT SIDE – A4 FILL SPACE) -->
+<!-- TOTALS (RIGHT SIDE) -->
+<table class="no-border" style="margin-block-start:25px; inline-size:100%;">
+<tr>
+<td style="inline-size:55%;"></td>
+<td class="bold" style="inline-size:20%;">G TOTAL</td>
+<td style="inline-size:25%;">
+ <input id="gtotal" class="line right" style="inline-size:100%;">
+</td>
+</tr>
+
+<tr>
+<td></td>
+<td class="bold">Round Off</td>
+<td>
+ <input id="roundoff" class="line right" style="inline-size:100%;">
+</td>
+</tr>
+
+<tr>
+<td></td>
+<td class="bold">TOTAL AMOUNT</td>
+<td>
+ <input id="total" class="line right" style="inline-size:100%;font-size:15px;">
+</td>
+</tr>
+</table>
+
+<br>
+<br>
+<br>
+<div class="small-text bold" style="font-size:13px;">
+Rs. in Words &nbsp;&nbsp;
+<input id="words" class="line" style="inline-size:85%;font-size:14px;font-weight:bold;">
+</div>
+
+<div style="position:absolute;inset-block-end:8mm;inset-inline-end:6mm;text-align:end;">
+For Kailash Jewellers<br>Auth. Signatory
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+<script>
+/* DATE */
+(function(){
+ const t=billDateText,p=billDatePicker,d=new Date();
+ const f=x=>String(x).padStart(2,"0");
+ const fmt=x=>`${f(x.getMonth()+1)}-${f(x.getDate())}-${x.getFullYear()}`;
+ p.valueAsDate=d;
+ t.value=fmt(d);
+ p.onchange=()=>t.value=fmt(p.valueAsDate);
+ t.onfocus=()=>p.showPicker&&p.showPicker();
+})();
+
+const ADDRESS_LIST = [
+ "Sitapur", "Suntarai", "Devgadh", "Bandana", "Mainpath", "Kamleshwarpur", "Kudaridi", "Asgava", "Jajga", "Pandaripani", "Jamdi", "Karabel", "Bishunpur", "Mangari", "Sharmana", "Birimkela", "Nakana", "Suarpara", "Sedam", "Batoli", "Bagicha", "Boda", "Bahma", "Mahadevdan", "Aamatoli", "Navapara", "Bhavradan", "Rajavti", "Chattanpara", "Navatoli", "Durma", "Gurughuma", "Petla", "Sarga", "Gersa", "Bataikela", "Murta", "Bhusu", "Navapara Bhitwa", "Banaya", "Hardisand", "Sur", "Chalta", "Barpara", "Pratapgarh", "Guturma", "Sukhrapara", "Saraipara", "Patthalgaw", "Chattanpara", "Katkalo", "Dumarpara", "Rajkheta", "Bhaisakhar", "Dangbuda", "Kapu", "Devanpur", "Tamta", "Vijaynagar", "Navanagar", "Dhelsara", "Harratikra", "Dharmpur", "Beljora", "Sahanpur", "Siktapara", "Arand", "Gurguma", "Lichirama", "Kapatbahri", "Birimkela", "Barodi", "Pet", "Tokopara", "Khagipara", "Kadamtikra", "Telaidhar", "Raghunathpur", "Kerta", "Champapur", "Ambikapur", "Bilaspur", "Kunkuri", "Manendragarh", "Wadapnagar"
+];
+/* PRODUCTS */
+const PRODUCTS=[
+"SILVER Bichiya","SILVER Payal",
+"SILVER Kamar Dhani","SILVER Bracelet","SILVER Ring","SILVER Mehndi Challa",
+"SILVER Kangan","SILVER Chudi","SILVER Baju Band","SILVER Necklace",
+"SILVER Earring","SILVER Pendant","SILVER Chain","SILVER Bal Choti",
+"SILVER Chakkar","SILVER Mangal Sutra"
+];
+
+/* ROWS */
+function addRows(n=10){
+ const t=document.getElementById("items");
+ t.innerHTML="";
+ for(let i=1;i<=n;i++){
+  const r=document.createElement("tr");
+  r.innerHTML=`
+<td class="center bold">${i}</td>
+<td class="autocomplete">
+ <input class="desc">
+ <div class="suggest" hidden></div>
+</td>
+<td><input class="w"></td>
+<td><input class="r"></td>
+<td><input class="m"></td>
+<td><input class="a" readonly></td>
+`;
+  t.appendChild(r);
+  bindAuto(r.querySelector(".desc"),PRODUCTS);
+ }
+}
+addRows();
+
+/* AUTOCOMPLETE */
+function bindAuto(input,list){
+ const box=input.nextElementSibling;
+ function render(v){
+  box.innerHTML="";
+  list.filter(x=>x.toUpperCase().includes(v.toUpperCase()))
+   .forEach(p=>{
+    const d=document.createElement("div");
+    d.textContent=p;
+    d.onclick=()=>{input.value=p;box.hidden=true;};
+    box.appendChild(d);
+   });
+  box.hidden=!box.children.length;
+ }
+ input.onfocus=()=>render("");
+ input.oninput=e=>render(e.target.value);
+ document.addEventListener("click",e=>{
+  if(!input.parentElement.contains(e.target)) box.hidden=true;
+ });
+}
+
+/* CALC (NO GST) */
+function calculateEstimate(){
+ let sub=0;
+ document.querySelectorAll("#items tr").forEach(r=>{
+  let w=parseFloat(r.querySelector(".w").value);
+  let rt=parseFloat(r.querySelector(".r").value);
+  let m=parseFloat(r.querySelector(".m").value);
+
+  w=w>0?w:1;
+  rt=rt>0?rt:0;
+  m=m>0?m:0;
+
+  let amt=(rt+m)*w;
+  r.querySelector(".a").value=(rt||m)?amt.toFixed(2):"";
+  sub+=(rt||m)?amt:0;
+ });
+
+ gtotal.value=sub?sub.toFixed(2):"";
+ let r=Math.round(sub);
+ roundoff.value=sub?(r-sub).toFixed(2):"";
+ total.value=sub?r.toFixed(2):"";
+ words.value=sub?toWords(r)+" Only /-":"";
+}
+document.addEventListener("input",calculateEstimate);
+
+/* WORDS */
+function toWords(n){
+ const a=["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten",
+ "Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen"];
+ const b=["","","Twenty","Thirty","Forty","Fifty","Sixty","Seventy","Eighty","Ninety"];
+ if(n<20)return a[n];
+ if(n<100)return b[Math.floor(n/10)]+" "+a[n%10];
+ if(n<1000)return a[Math.floor(n/100)]+" Hundred "+toWords(n%100);
+ if(n<100000)return toWords(Math.floor(n/1000))+" Thousand "+toWords(n%1000);
+ return toWords(Math.floor(n/100000))+" Lakh "+toWords(n%100000);
+}
+
+/* RESET */
+function resetBill(){
+ document.querySelectorAll(".bill input").forEach(i=>i.value="");
+ calculateEstimate();
+}
+
+/* SAVE IMAGE */
+async function saveImage(){
+ const canvas=await html2canvas(document.querySelector(".bill"),{scale:2});
+ const link=document.createElement("a");
+ link.href=canvas.toDataURL("image/png");
+ link.download="Estimate.png";
+ link.click();
+}
+/* ========== REMOVE MATERIAL PREFIX ========== */
+function stripMaterial(text) {
+  return text.replace(/^(GOLD|SILVER|DIAMOND)\s+/i, "");
+}
+function bindAddressSearch(input, list) {
+  const box = input.nextElementSibling;
+
+  function render(value) {
+    box.innerHTML = "";
+
+    const v = value.toLowerCase().trim();
+    if (!v) {
+      box.hidden = true;
+      return;
+    }
+
+    const matches = list.filter(item => {
+      const words = item.toLowerCase().split(/\s+/);
+
+      // RULE 1: single letter → any word starting with that letter
+      if (v.length === 1) {
+        return words.some(w => w.startsWith(v));
+      }
+
+      // RULE 2: 2+ letters → word must start with full text
+      return words.some(w => w.startsWith(v));
+    });
+
+    matches.forEach(item => {
+      const div = document.createElement("div");
+      div.textContent = item;
+      div.onclick = () => {
+        input.value = item;
+        box.hidden = true;
+      };
+      box.appendChild(div);
+    });
+
+    box.hidden = matches.length === 0;
+  }
+
+  input.addEventListener("input", e => render(e.target.value));
+  input.addEventListener("focus", () => render(input.value));
+
+  document.addEventListener("click", e => {
+    if (!input.parentElement.contains(e.target)) {
+      box.hidden = true;
+    }
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const addressInput = document.getElementById("address");
+  if (addressInput) {
+    bindAddressSearch(addressInput, ADDRESS_LIST);
+  }
+});
+
+/* ========== ATTACH SEARCH TO A ROW ========== */
+function bindDescriptionSearch(row) {
+  const input = row.querySelector(".desc");
+  const box = row.querySelector(".suggest");
+
+  function renderSuggestions(value) {
+    box.innerHTML = "";
+
+    const keyword = value.trim().toUpperCase();
+
+    let matches = PRODUCTS.filter(p =>
+      stripMaterial(p).toUpperCase().startsWith(keyword)
+    );
+
+    // show all if empty
+    if (!keyword) matches = PRODUCTS;
+
+    matches.forEach(item => {
+      const div = document.createElement("div");
+      div.textContent = item;
+      div.onclick = () => {
+        input.value = item;
+        box.hidden = true;
+      };
+      box.appendChild(div);
+    });
+
+    box.hidden = matches.length === 0;
+  }
+
+  input.addEventListener("focus", () => renderSuggestions(""));
+  input.addEventListener("input", e => renderSuggestions(e.target.value));
+
+  document.addEventListener("click", e => {
+    if (!row.contains(e.target)) box.hidden = true;
+  });
+}
+document.addEventListener("keydown",e=>{
+ if(e.key==="Enter" && document.activeElement.tagName==="INPUT"){
+  e.preventDefault();
+  const all=[...document.querySelectorAll("input")];
+  all[all.indexOf(document.activeElement)+1]?.focus();
+ }
+});
+
+/* ========== AUTO BIND ALL EXISTING ROWS ========== */
+document.querySelectorAll("#items tr").forEach(row => {
+  bindDescriptionSearch(row);
+});
+</script>
+<script type="module">
+  import { supabase } from "../js/supabase.js";
+
+  const { data, error } = await supabase.auth.getSession();
+
+  if (!data.session) {
+    // ❌ Not logged in → redirect immediately
+    window.location.replace("login.html");
+  }
+</script>
+</body>
+</html>

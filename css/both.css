@@ -1,0 +1,202 @@
+/* =====================================================
+   PREMIUM GOLDEN THEME – KAILASH JEWELLERS
+   Screen: Luxury Gold
+   Print: Same Gold (Writing lines only black)
+===================================================== */
+
+/* ================= FONT ================= */
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&display=swap");
+
+/* ================= GOLD VARIABLES ================= */
+:root {
+  --gold-dark: #9c7a2f;
+  --gold-main: #c9a24d;
+  --gold-light: #f3e3b1;
+}
+
+/* ================= GLOBAL ================= */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  color: #000;
+  background: #fff;
+}
+
+/* ================= BILL ================= */
+.bill {
+  border: 3px solid var(--gold-dark) !important;
+}
+
+/* ================= TABLE ================= */
+table {
+  border-collapse: collapse !important;
+}
+
+td,
+th {
+  border: 2px solid var(--gold-dark) !important;
+  color: #000 !important;
+}
+
+/* ================= NO BORDER ================= */
+.no-border,
+.no-border td,
+.no-border th {
+  border: none !important;
+}
+
+/* ================= HEADERS ================= */
+thead th {
+  background: linear-gradient(
+    to bottom,
+    var(--gold-light),
+    #ffffff
+  ) !important;
+  font-weight: bold !important;
+}
+
+/* ================= SHOP NAME ================= */
+.shop-name {
+  font-family: "Cinzel", serif !important;
+  font-size:40px !important;
+  font-weight: 900 !important;
+  letter-spacing: 4px !important;
+  color: var(--black-dark) !important;
+  text-transform: uppercase !important;
+  text-shadow:
+    0 1px 0 #f6edcc,
+    0 2px 0 #e1c977 !important;
+}
+
+/* ================= TAX INVOICE ================= */
+.tax-title,
+.center.bold[style*="underline"] {
+  color: var(--gold-dark) !important;
+  font-weight: bold !important;
+  text-decoration: underline !important;
+}
+
+/* ================= ADDRESS ================= */
+.address-box {
+  border: 1.5px solid var(--gold-dark) !important;
+  background: linear-gradient(
+    to right,
+    #fffaf0,
+    var(--gold-light),
+    #fffaf0
+  ) !important;
+  font-weight: 600 !important;
+}
+
+/* ================= INPUT ================= */
+input {
+  color: #000 !important;
+  background: transparent !important;
+}
+
+/* 🔥 ONLY WRITING LINE BLACK 🔥 */
+.line {
+  border-block-end: 1px solid #000000 !important;
+}
+
+/* ================= CHECKBOX ================= */
+.chk {
+  border: 1px solid var(--gold-dark) !important;
+}
+
+.chk:checked::after {
+  color: var(--gold-dark) !important;
+}
+
+/* ================= AUTOCOMPLETE ================= */
+.suggest {
+  border: 1px solid var(--gold-dark) !important;
+}
+
+.suggest div:hover {
+  background: var(--gold-light) !important;
+}
+
+/* ================= TOTAL ================= */
+#total,
+#gtotal {
+  font-weight: bold !important;
+  color: var(--gold-dark) !important;
+}
+
+/* ================= SIGN ================= */
+.bill div[style*="Sign"] {
+  font-weight: bold !important;
+  color: var(--gold-dark) !important;
+}
+
+/* ================= ACTION BAR ================= */
+.action-bar button {
+  border: 2px solid var(--gold-dark) !important;
+   background: linear-gradient(
+    to right,
+    #b6882b,
+    var(--gold-light),
+    #fffaf0
+  ) !important;
+  font-weight: 600 !important;
+}
+
+.action-bar button:hover {
+  background: var(--gold-dark) !important;
+  color: #fff !important;
+}
+
+/* ================= PRINT MODE ================= */
+@media print {
+
+  /* FORCE COLOR PRINT */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    background: #fff !important;
+  }
+  
+
+  /* KEEP GOLD EVERYWHERE */
+  .bill {
+    border: 3px solid var(--gold-dark) !important;
+  }
+
+  td,
+  th {
+    border: 2px solid var(--gold-dark) !important;
+  }
+
+  thead th {
+    background: var(--gold-light) !important;
+  }
+
+  .shop-name {
+    color: var(--black-dark) !important;
+    text-shadow: none !important;
+  }
+
+  .address-box {
+    background: var(--gold-light) !important;
+    border: 1.5px solid var(--gold-dark) !important;
+  }
+
+  /* 🔥 WRITING LINES MUST STAY BLACK 🔥 */
+  .line {
+    border-block-end: 1px solid #000000 !important;
+  }
+
+  /* HIDE UI */
+  .action-bar,
+  .suggest {
+    display: none !important;
+  }
+}

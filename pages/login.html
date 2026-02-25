@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login | Kailash Jewellers</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  min-block-size: 100vh;
+  font-family: Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #fff8ef, #f3eadc);
+}
+
+.login-card {
+  background: #ffffff;
+  inline-size: 100%;
+  max-inline-size: 380px;
+  padding: 35px 40px;
+  border-radius: 16px;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+}
+
+.login-card h1 {
+  text-align: center;
+  color: #c9a24d;
+  margin-block-end: 5px;
+  font-size: 26px;
+}
+
+.login-card p {
+  text-align: center;
+  color: #666;
+  font-size: 14px;
+  margin-block-end: 25px;
+}
+
+label {
+  font-size: 13px;
+  color: #444;
+  margin-block-end: 4px;
+  display: block;
+}
+
+input {
+  inline-size: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  margin-block-end: 18px;
+}
+
+button {
+  inline-size: 100%;
+  padding: 11px;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  background: #c9a24d;
+  color: #fff;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #b8963f;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-card">
+  <h1>Kailash Jewellers</h1>
+  <p>Secure Billing Login</p>
+
+  <label>Email</label>
+  <input id="email" type="email" value="kailashjeweller1@gmail.com">
+
+  <label>Password</label>
+  <input id="password" type="password" placeholder="Enter password">
+
+  <button id="loginBtn">Login</button>
+</div>
+
+<script type="module">
+import { supabase } from "../js/supabase.js";
+
+document.getElementById("loginBtn").onclick = async () => {
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  const { error } = await supabase.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    alert(error.message);
+  } else {
+    window.location.href = "dashboard.html";
+  }
+};
+</script>
+
+</body>
+</html>

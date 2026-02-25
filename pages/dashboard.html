@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard | Kailash Jewellers</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  min-block-size: 100vh;
+  background: linear-gradient(135deg, #fff8ef, #f3eadc);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dashboard {
+  background: #ffffff;
+  inline-size: 100%;
+  max-inline-size: 900px;
+  padding: 40px;
+  border-radius: 18px;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+}
+
+.header {
+  text-align: center;
+  margin-block-end: 35px;
+}
+
+.header h1 {
+  margin: 0;
+  color: #c9a24d;
+  font-size: 30px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 30px;
+}
+
+.card {
+  border: 2px solid #c9a24d;
+  border-radius: 16px;
+  padding: 30px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.card:hover {
+  background: #fff7e6;
+}
+
+.logout {
+  margin-block-start: 40px;
+  text-align: center;
+}
+
+.logout button {
+  padding: 10px 26px;
+  font-size: 14px;
+  border: none;
+  border-radius: 10px;
+  background: red;
+  color: #fff;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard">
+  <div class="header">
+    <h1>Kailash Jewellers</h1>
+    <p>Select billing type</p>
+  </div>
+
+  <div class="cards">
+    <div class="card" onclick="location.href='gst-bill.html'">
+      <h2>GST BILL</h2>
+    </div>
+
+    <div class="card" onclick="location.href='artificial-bill.html'">
+      <h2>ARTIFICIAL BILL</h2>
+    </div>
+    <div class="card" onclick="location.href='estimate-bill.html'">
+      <h2>ESTIMATE BILL </h2>
+    </div>
+  </div>
+
+  <div class="logout">
+    <button id="logoutBtn">Logout</button>
+  </div>
+</div>
+
+<script type="module">
+import { supabase } from "../js/supabase.js";
+
+const { data } = await supabase.auth.getSession();
+if (!data.session) {
+  window.location.href = "login.html";
+}
+
+document.getElementById("logoutBtn").onclick = async () => {
+  await supabase.auth.signOut();
+  window.location.href = "../index.html";
+};
+</script>
+
+</body>
+</html>

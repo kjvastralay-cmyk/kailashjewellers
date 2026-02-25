@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Kailash Jewellers Billing</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  min-block-size: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #fff8ef, #f3eadc);
+}
+
+.loader-box {
+  background: #ffffff;
+  padding: 40px 50px;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+  max-inline-size: 360px;
+  inline-size: 90%;
+}
+
+.loader-box h1 {
+  margin: 0;
+  font-size: 28px;
+  color: #c9a24d;
+  letter-spacing: 1px;
+}
+
+.loader-box p {
+  margin-block-start: 10px;
+  font-size: 14px;
+  color: #555;
+}
+
+.loader-line {
+  margin-block-start: 20px;
+  block-size: 3px;
+  inline-size: 100%;
+  background: #eee;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.loader-line span {
+  display: block;
+  block-size: 100%;
+  inline-size: 40%;
+  background: #c9a24d;
+  animation: load 1.2s infinite;
+}
+
+@keyframes load {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(250%); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="loader-box">
+  <h1>Kailash Jewellers</h1>
+  <p>Opening billing system…</p>
+  <div class="loader-line">
+    <span></span>
+  </div>
+</div>
+
+<script type="module">
+import { supabase } from "./js/supabase.js";
+
+setTimeout(async () => {
+  const { data } = await supabase.auth.getSession();
+
+  if (data.session) {
+    window.location.href = "pages/dashboard.html";
+  } else {
+    window.location.href = "pages/login.html";
+  }
+}, 1200);
+</script>
+
+</body>
+</html>
